@@ -76,7 +76,6 @@
 #define PIN_LCD_BL    27
 #define LCD_SPI_HZ    (40 * 1000 * 1000)
 #define LCD_MADCTL    0xE8      // MY|MX|MV|BGR (if colors are swapped red/blue, try 0xE0)
-#define LCD_INVERT     0        // toggles panel color inversion (flip to 1 if lcd_spi.c defaults to 0)
 #define DISP_STRIP    6
 #define DISP_HELPER   1
 #define PIN_BUTTON     0
