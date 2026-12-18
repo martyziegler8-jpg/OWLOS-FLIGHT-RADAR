@@ -176,7 +176,7 @@ static const init_cmd_t INIT[] = {
     { 0xE1, 14, { 0xF0, 0x09, 0x0B, 0x06, 0x04, 0x03, 0x2D, 0x43, 0x42, 0x3B, 0x16, 0x14, 0x17, 0x1B }, 0 },
     { 0xF0, 1, { 0x3C }, 0 },                                /* lock again */
     { 0xF0, 1, { 0x69 }, 0 },
-    { 0x20, 0, { 0 }, 0 },                                   /* no inversion, like ViewOwl */
+    { 0x21, 0, { 0 }, 0 },                                   /* no inversion, like ViewOwl */
     { 0x29, 0, { 0 }, 20 },
 };
 #define CHIP "ST7796"
