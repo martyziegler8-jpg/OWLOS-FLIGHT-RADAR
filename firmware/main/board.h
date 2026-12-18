@@ -64,39 +64,30 @@
 #define LCD_ORDER      { 1, 0, 2 }
 
 #elif RADAR_DISPLAY == DISPLAY_ST7796_480x320
-/* ESP32-3248S035 (3.5" ST7796), ViewOwl's 480x320 build. runs (2026-10-13): ~8 fps, 24 KB
- * heap left. the touch is the R version, XPT2046 on the LCD bus (CS 33), works */
+/* ESP32-3248S035 / Hosyond 3.5" ST7796U + FT6336U capacitive touch */
 #define DISP_LCD_SPI   1
 #define LCD_CHIP_ST7796 1
 #define PIN_LCD_SCLK  14
 #define PIN_LCD_MOSI  13
-#define PIN_LCD_MISO  12        // only the touch reads it
+#define PIN_LCD_MISO  (-1)      // leave MISO free so XPT2046 isn't used
 #define PIN_LCD_DC     2
 #define PIN_LCD_CS    15
 #define PIN_LCD_RST   (-1)
 #define PIN_LCD_BL    27
 #define LCD_SPI_HZ    (40 * 1000 * 1000)
-#define LCD_MADCTL    0xE8      // MY|MX|MV|BGR, ViewOwl lcd_init.c
-/* 480 wide and no PSRAM: low strips, the map's picture needs the heap. 6, not 8, since the weather
- * came (2026-11-18): 8 left the tile reader too little room on the square map after a while, and
- * each row less is 3.8 KB less for the strip and its DMA buffers, and as much less for the second core */
+#define LCD_MADCTL    0xE8      // MY|MX|MV|BGR (if colors are swapped red/blue, try 0xE0)
+#define LCD_INVERT     0        // toggles panel color inversion (flip to 1 if lcd_spi.c defaults to 0)
 #define DISP_STRIP    6
-/* twice the 2.8"'s pixels on the same chip: in the radar and the weather looks, and on their pages,
- * the second core draws every other strip (main.c). the square maps leave it be: their picture wants
- * the memory, and there the SPI is what a frame waits for */
 #define DISP_HELPER   1
-#define TOUCH_XPT_SPI 1
-#define PIN_T_CS      33
-#define PIN_T_IRQ     36
 #define PIN_BUTTON     0
-/* the C version (ESP32-3248S035C) has the same screen and a capacitive GT911 on I2C instead,
- * SDA 33 SCL 32 (rzeldent/platformio-espressif32-sunton). touch.c asks for it first and gives
- * the pins back when nobody answers: on the R version 33 is the XPT2046's chip select.
- * NOT run on a C version here */
-#define TOUCH_ft6336_TOO 1
+
+/* FT6336U capacitive touch on I2C */
+#define TOUCH_FT6336   1
+#define FT6336_ADDR    0x38
 #define PIN_I2C_SDA   33
 #define PIN_I2C_SCL   32
-
+#define PIN_T_RST     25
+#define PIN_T_INT     21
 #elif RADAR_DISPLAY == DISPLAY_2432S032_320x240
 /* ESP32-2432S032, the 3.2" CYD: classic ESP32, no PSRAM, ST7789 240x320 IPS. every pin is the 3.5"'s
  * above, only the screen differs (rzeldent/platformio-espressif32-sunton, esp32-2432S032C/R/N.json,
